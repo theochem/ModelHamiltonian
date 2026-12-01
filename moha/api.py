@@ -313,12 +313,17 @@ class HamiltonianAPI(ABC):
         None
 
         """
-        # Open file if it is a string
+        # Open file if it is a string, and make sure it gets closed
         if isinstance(f, str):
-            f = open(f, "w")
+            with open(f, "w") as fout:
+                self.save_fcidump(fout, nelec=nelec, spinpol=spinpol)
+            return
 
-        # Reduce symmetry of integral
-        one_ints = expand_sym(self._sym, self.one_body, 1)
+        # The one-body integral is generated in full, so it must not be
+        # expanded again (that would double the off-diagonal terms).
+        # The two-body integral is expanded with its own symmetry.
+        sym = self._sym if self._sym in (1, 2, 4, 8) else 1
+        one_ints = self.one_body
 
         # Write header
         nactive = one_ints.shape[0]
@@ -329,7 +334,7 @@ class HamiltonianAPI(ABC):
         print(" &END", file=f)
 
         # Reduce symmetry of integrals
-        two_ints = expand_sym(self._sym, self.two_body, 2)
+        two_ints = expand_sym(sym, self.two_body, 2)
 
         # getting nonzero elements from the 2d _sparse_ array
         p_array, q_array = two_ints.nonzero()
