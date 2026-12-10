@@ -450,10 +450,10 @@ class HamHeisenberg(HamiltonianAPI):
                 self.n_sites = J_eq.shape[0]
                 self.J_eq = J_eq
                 self.J_ax = J_ax
+                self.mu = np.array(mu)
             else:
                 raise TypeError("J_eq and J_ax should be numpy arrays of the same shape")  # noqa: E501
 
-        self.mu = np.array(mu)
         self.atom_types = None
         self.zero_energy = None
         self.one_body = None

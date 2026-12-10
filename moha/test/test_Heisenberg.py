@@ -199,3 +199,37 @@ def test_RG():
     # convert to chemists notation
     v = np.transpose(v, (0, 2, 1, 3))
     assert_allclose(v, v_exact)
+
+
+def test_heisenberg_connectivity_mu_shape():
+    r"""Test that scalar mu with connectivity keeps shape (n_sites,) in spinorbital basis."""
+    n_sites = 4
+    connectivity = np.zeros((n_sites, n_sites))
+    for i in range(n_sites):
+        j = (i + 1) % n_sites
+        connectivity[i, j] = 1
+        connectivity[j, i] = 1
+
+    mu_val = 0.5
+    J_xy = 1.0
+    J_z = 2.0
+
+    ham = HamHeisenberg(mu=mu_val, J_eq=J_xy, J_ax=J_z, connectivity=connectivity)
+    assert ham.mu.shape == (n_sites,)
+    assert_allclose(ham.mu, np.full(n_sites, mu_val))
+    h1_spin = ham.generate_one_body_integral(dense=True, basis='spinorbital basis')
+    assert h1_spin.shape == (2 * n_sites, 2 * n_sites)
+    # For each site in a ring of 4 sites, sum_{j != i} J_ax_{ij} / 2 = 2 * J_z / 2 = J_z.
+    expected_diag = 0.5 * (mu_val - J_z)
+    assert_allclose(np.diag(h1_spin), np.full(2 * n_sites, expected_diag))
+
+    # Also verify HamIsing and HamRG with scalar mu and connectivity
+    ham_ising = HamIsing(mu=0, J_ax=J_z, connectivity=connectivity)
+    assert ham_ising.mu.shape == (n_sites,)
+    h1_ising = ham_ising.generate_one_body_integral(dense=True, basis='spinorbital basis')
+    assert h1_ising.shape == (2 * n_sites, 2 * n_sites)
+
+    ham_rg = HamRG(mu=0, J_eq=J_xy, connectivity=connectivity)
+    assert ham_rg.mu.shape == (n_sites,)
+    h1_rg = ham_rg.generate_one_body_integral(dense=True, basis='spinorbital basis')
+    assert h1_rg.shape == (2 * n_sites, 2 * n_sites)
