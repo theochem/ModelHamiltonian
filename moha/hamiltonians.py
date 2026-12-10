@@ -393,8 +393,8 @@ class HamHeisenberg(HamiltonianAPI):
     Models spin-1/2 particles on a lattice with the Hamiltonian:\r
 \r
     .. math::\r
-        \hat{H}_{XXZ} = \sum_p (\mu_p^Z - J_{pp}^{\mathrm{eq}}) S_p^Z 
-        + \sum_{pq} J_{pq}^{\mathrm{ax}} S_p^Z S_q^Z 
+        \hat{H}_{XXZ} = \sum_p (\mu_p^Z - J_{pp}^{\mathrm{eq}}) S_p^Z
+        + \sum_{pq} J_{pq}^{\mathrm{ax}} S_p^Z S_q^Z
         + \sum_{pq} J_{pq}^{\mathrm{eq}} (S_p^+ S_q^- + S_p^- S_q^+)
 \r
     `HamIsing` and `HamRG` are special cases of this class.\r
@@ -450,10 +450,10 @@ class HamHeisenberg(HamiltonianAPI):
                 self.n_sites = J_eq.shape[0]
                 self.J_eq = J_eq
                 self.J_ax = J_ax
+                self.mu = np.array(mu)
             else:
                 raise TypeError("J_eq and J_ax should be numpy arrays of the same shape")  # noqa: E501
 
-        self.mu = np.array(mu)
         self.atom_types = None
         self.zero_energy = None
         self.one_body = None
