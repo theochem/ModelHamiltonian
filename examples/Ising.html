@@ -570,23 +570,23 @@ Specifically, the integrals support the following operations:</p>
 <span class="c1"># Returning output as dense matrix</span>
 
 <span class="n">e0</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_zero_body_integral</span><span class="p">()</span>
-<span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spatial basis&#39;</span><span class="p">)</span> 
-<span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spatial basis&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spatial basis'</span><span class="p">)</span> 
+<span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spatial basis'</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Zero energy: &quot;</span><span class="p">,</span> <span class="n">e0</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;One body integrals in spatial basis: </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">h1</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Shape of two body integral in spatial basis: &quot;</span><span class="p">,</span> <span class="n">h2</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span><span class="o">*</span><span class="mi">60</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Zero energy: "</span><span class="p">,</span> <span class="n">e0</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"One body integrals in spatial basis: </span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">h1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of two body integral in spatial basis: "</span><span class="p">,</span> <span class="n">h2</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"-"</span><span class="o">*</span><span class="mi">60</span><span class="p">)</span>
 
 <span class="c1"># Example: generating XXZ Heisenberg model in spin orbital basis</span>
 <span class="c1"># Assuming 4-fold symmetry</span>
 <span class="c1"># Returning output as dense matrix</span>
 
-<span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spinorbital basis&#39;</span><span class="p">)</span>
-<span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spinorbital basis&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spinorbital basis'</span><span class="p">)</span>
+<span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spinorbital basis'</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;One body integrals in spin basis: </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">h1</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Shape of two body integral in spinorbital basis: &quot;</span><span class="p">,</span> <span class="n">h2</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"One body integrals in spin basis: </span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">h1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of two body integral in spinorbital basis: "</span><span class="p">,</span> <span class="n">h2</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -641,7 +641,7 @@ To find the spectrum of the constructed hamiltonian matrix, we can use <code cla
 
 <span class="c1"># Define function for Kronecker product with identity</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">kron_id</span><span class="p">(</span><span class="n">matrix</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">L</span><span class="p">):</span>
-<span class="w">  </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">  </span><span class="sd">"""</span>
 <span class="sd">  Creates Kronecker product of matrix with identity matrices.</span>
 
 <span class="sd">  Args:</span>
@@ -651,7 +651,7 @@ To find the spectrum of the constructed hamiltonian matrix, we can use <code cla
 
 <span class="sd">  Returns:</span>
 <span class="sd">      A Kronecker product of the matrix with identity matrices.</span>
-<span class="sd">  &quot;&quot;&quot;</span>
+<span class="sd">  """</span>
   <span class="n">result</span> <span class="o">=</span> <span class="n">matrix</span>
   <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
     <span class="n">result</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">kron</span><span class="p">(</span><span class="n">I</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
@@ -662,7 +662,7 @@ To find the spectrum of the constructed hamiltonian matrix, we can use <code cla
 
 <span class="c1"># Define function to create spin operators on Nth site</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">spin_operator</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">L</span><span class="p">):</span>
-<span class="w">  </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="w">  </span><span class="sd">"""</span>
 <span class="sd">  Creates a spin operator (Sx, Sy, Sz) on the Nth site.</span>
 
 <span class="sd">  Args:</span>
@@ -672,7 +672,7 @@ To find the spectrum of the constructed hamiltonian matrix, we can use <code cla
 
 <span class="sd">  Returns:</span>
 <span class="sd">      A Kronecker product representing the spin operator on Nth site.</span>
-<span class="sd">  &quot;&quot;&quot;</span>
+<span class="sd">  """</span>
   <span class="k">return</span> <span class="n">kron_id</span><span class="p">(</span><span class="n">operator</span><span class="p">,</span> <span class="n">N</span><span class="p">,</span> <span class="n">L</span><span class="p">)</span>
 
 <span class="c1"># Define system size (number of sites)</span>
@@ -700,7 +700,7 @@ To find the spectrum of the constructed hamiltonian matrix, we can use <code cla
 <span class="n">eigenvalues</span><span class="p">,</span> <span class="n">eigenvectors</span> <span class="o">=</span> <span class="n">eigh</span><span class="p">(</span><span class="n">H_array</span><span class="p">)</span>
 
 <span class="c1"># Print ground state energy (lowest eigenvalue)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ground state energy per electron: </span><span class="si">{</span><span class="n">eigenvalues</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">L</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ground state energy per electron: </span><span class="si">{</span><span class="n">eigenvalues</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">/</span><span class="n">L</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -725,15 +725,15 @@ To find the spectrum of the constructed hamiltonian matrix, we can use <code cla
 <span class="c1"># Define the Hamiltonian</span>
 <span class="n">ham</span> <span class="o">=</span> <span class="n">HamHeisenberg</span><span class="p">(</span><span class="n">connectivity</span><span class="o">=</span><span class="n">connectivity</span><span class="p">,</span> <span class="n">J_eq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">J_ax</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">e0</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_zero_body_integral</span><span class="p">()</span>
-<span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spatial basis&#39;</span><span class="p">)</span>
-<span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spatial basis&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spatial basis'</span><span class="p">)</span>
+<span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spatial basis'</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
 <span class="c1"># convert h2 to chemists notation</span>
 <span class="n">h2_ch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">h2</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># Calculate eigenvalues and ground state</span>
 <span class="n">e</span><span class="p">,</span> <span class="n">ci</span> <span class="o">=</span> <span class="n">fci</span><span class="o">.</span><span class="n">direct_spin0</span><span class="o">.</span><span class="n">kernel</span><span class="p">(</span><span class="n">h1</span><span class="p">,</span> <span class="n">h2_ch</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">L</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Ground state energy per electron: </span><span class="si">{</span><span class="p">(</span><span class="n">e</span><span class="o">+</span><span class="n">e0</span><span class="p">)</span><span class="o">/</span><span class="n">L</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Ground state energy per electron: </span><span class="si">{</span><span class="p">(</span><span class="n">e</span><span class="o">+</span><span class="n">e0</span><span class="p">)</span><span class="o">/</span><span class="n">L</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -767,8 +767,8 @@ To find the spectrum of the constructed hamiltonian matrix, we can use <code cla
     <span class="c1"># Define the Hamiltonian</span>
     <span class="n">ham</span> <span class="o">=</span> <span class="n">HamHeisenberg</span><span class="p">(</span><span class="n">connectivity</span><span class="o">=</span><span class="n">connectivity</span><span class="p">,</span> <span class="n">J_eq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">J_ax</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
     <span class="n">e0</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_zero_body_integral</span><span class="p">()</span>
-    <span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spatial basis&#39;</span><span class="p">)</span>
-    <span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spatial basis&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+    <span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spatial basis'</span><span class="p">)</span>
+    <span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spatial basis'</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
     <span class="c1"># convert h2 to chemists notation</span>
     <span class="n">h2_ch</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="n">h2</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
@@ -777,24 +777,24 @@ To find the spectrum of the constructed hamiltonian matrix, we can use <code cla
     <span class="n">e</span><span class="p">,</span> <span class="n">ci</span> <span class="o">=</span> <span class="n">fci</span><span class="o">.</span><span class="n">direct_spin0</span><span class="o">.</span><span class="n">kernel</span><span class="p">(</span><span class="n">h1</span><span class="p">,</span> <span class="n">h2_ch</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">L</span><span class="p">,</span> <span class="n">max_memory</span><span class="o">=</span><span class="mi">10000</span><span class="p">,</span> <span class="n">pspace_size</span><span class="o">=</span><span class="mi">20000</span><span class="p">)</span>
     <span class="n">e_per_e</span> <span class="o">=</span> <span class="p">(</span><span class="n">e</span><span class="o">+</span><span class="n">e0</span><span class="p">)</span><span class="o">/</span><span class="n">L</span>
     <span class="n">error</span> <span class="o">=</span> <span class="n">e_inf</span> <span class="o">-</span> <span class="n">e_per_e</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">e_per_e</span><span class="p">,</span> <span class="s1">&#39;bo&#39;</span><span class="p">)</span>
-    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="s1">&#39;bo&#39;</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">e_per_e</span><span class="p">,</span> <span class="s1">'bo'</span><span class="p">)</span>
+    <span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="n">error</span><span class="p">,</span> <span class="s1">'bo'</span><span class="p">)</span>
 
 <span class="c1"># plot the thermodynamic limit</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">e_inf</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;k&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">&#39;Thermodynamic limit&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="n">e_inf</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'k'</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">'--'</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Thermodynamic limit'</span><span class="p">)</span>
 
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;System size&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Ground state energy per electron&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Ground state energy per electron vs system size&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'System size'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Ground state energy per electron'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Ground state energy per electron vs system size'</span><span class="p">)</span>
 <span class="c1"># show legend</span>
 <span class="n">ax</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;System size&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">&#39;Error&#39;</span><span class="p">)</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Error vs system size&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">'System size'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s1">'Error'</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">'Error vs system size'</span><span class="p">)</span>
 
 <span class="c1"># set log scale for y axis on the second plot</span>
-<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s1">&#39;log&#39;</span><span class="p">)</span>
+<span class="n">ax</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s1">'log'</span><span class="p">)</span>
 
 <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
 <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
@@ -832,13 +832,13 @@ To find the spectrum of the constructed hamiltonian matrix, we can use <code cla
 <span class="c1"># Define the Hamiltonian</span>
 <span class="n">ham</span> <span class="o">=</span> <span class="n">HamHeisenberg</span><span class="p">(</span><span class="n">connectivity</span><span class="o">=</span><span class="n">connectivity</span><span class="p">,</span> <span class="n">J_eq</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">J_ax</span><span class="o">=</span><span class="mf">0.2</span><span class="p">,</span> <span class="n">mu</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">e0</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_zero_body_integral</span><span class="p">()</span>
-<span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spatial basis&#39;</span><span class="p">)</span>
-<span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">&#39;spatial basis&#39;</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">h1</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spatial basis'</span><span class="p">)</span>
+<span class="n">h2</span> <span class="o">=</span> <span class="n">ham</span><span class="o">.</span><span class="n">generate_two_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">basis</span><span class="o">=</span><span class="s1">'spatial basis'</span><span class="p">,</span> <span class="n">sym</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 
 <span class="c1"># save the Hamiltonian to npz file</span>
-<span class="n">ham</span><span class="o">.</span><span class="n">savez</span><span class="p">(</span><span class="s1">&#39;Heisenberg_4_site.npz&#39;</span><span class="p">)</span>
+<span class="n">ham</span><span class="o">.</span><span class="n">savez</span><span class="p">(</span><span class="s1">'Heisenberg_4_site.npz'</span><span class="p">)</span>
 <span class="c1"># save the Hamiltonian to fcidump file</span>
-<span class="n">ham</span><span class="o">.</span><span class="n">save_fcidump</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s1">&#39;Heisenberg_4_site.fcidump&#39;</span><span class="p">,</span> <span class="s1">&#39;w&#39;</span><span class="p">),</span> <span class="n">L</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">ham</span><span class="o">.</span><span class="n">save_fcidump</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s1">'Heisenberg_4_site.fcidump'</span><span class="p">,</span> <span class="s1">'w'</span><span class="p">),</span> <span class="n">L</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

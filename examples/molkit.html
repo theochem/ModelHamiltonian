@@ -490,7 +490,7 @@ document.write(`
 
 <span class="c1"># load a hamiltonian from the fcidump file</span>
 <span class="n">hami</span> <span class="o">=</span> <span class="n">MolHam</span><span class="p">()</span>
-<span class="n">hami</span><span class="o">.</span><span class="n">from_fcidump</span><span class="p">(</span><span class="s1">&#39;example.fcidump&#39;</span><span class="p">)</span>
+<span class="n">hami</span><span class="o">.</span><span class="n">from_fcidump</span><span class="p">(</span><span class="s1">'example.fcidump'</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">hami</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -535,8 +535,8 @@ document.write(`
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">one_body_spin</span><span class="p">,</span> <span class="n">two_body_spin</span> <span class="o">=</span> <span class="n">hami</span><span class="o">.</span><span class="n">spinize_H</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Shape of one-body integrals (spin basis):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">one_body_spin</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Shape of two-body integrals (spin basis):</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">two_body_spin</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of one-body integrals (spin basis):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">one_body_spin</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Shape of two-body integrals (spin basis):</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">two_body_spin</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -560,14 +560,14 @@ Shape of two-body integrals (spin basis):
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hami</span><span class="o">.</span><span class="n">antisymmetrize</span><span class="p">()</span>
 <span class="n">hami</span><span class="o">.</span><span class="n">two_body_spin</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
-<span class="n">two_body_aaaa</span> <span class="o">=</span> <span class="n">hami</span><span class="o">.</span><span class="n">get_spin_blocks</span><span class="p">()[</span><span class="s1">&#39;aaaa&#39;</span><span class="p">]</span>
-<span class="n">two_body_abab</span> <span class="o">=</span> <span class="n">hami</span><span class="o">.</span><span class="n">get_spin_blocks</span><span class="p">()[</span><span class="s1">&#39;abab&#39;</span><span class="p">]</span>
+<span class="n">two_body_aaaa</span> <span class="o">=</span> <span class="n">hami</span><span class="o">.</span><span class="n">get_spin_blocks</span><span class="p">()[</span><span class="s1">'aaaa'</span><span class="p">]</span>
+<span class="n">two_body_abab</span> <span class="o">=</span> <span class="n">hami</span><span class="o">.</span><span class="n">get_spin_blocks</span><span class="p">()[</span><span class="s1">'abab'</span><span class="p">]</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Elements 0, 1, 0, 1 and 1, 0, 0, 1 of aaaa part:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">two_body_aaaa</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">two_body_aaaa</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;--&quot;</span><span class="o">*</span><span class="mi">10</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Elements 0, 1, 0, 1 and 1, 0, 0, 1 of abab part:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">two_body_abab</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">two_body_abab</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;--&quot;</span><span class="o">*</span><span class="mi">10</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Elements 0, 0, 1, 1 for aaaa and abab parts:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">two_body_aaaa</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">two_body_abab</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Elements 0, 1, 0, 1 and 1, 0, 0, 1 of aaaa part:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">two_body_aaaa</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">two_body_aaaa</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"--"</span><span class="o">*</span><span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Elements 0, 1, 0, 1 and 1, 0, 0, 1 of abab part:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">two_body_abab</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">two_body_abab</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"--"</span><span class="o">*</span><span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Elements 0, 0, 1, 1 for aaaa and abab parts:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">two_body_aaaa</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">two_body_abab</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -593,7 +593,7 @@ You can specify the type of two-body term: <code class="docutils literal notrans
 <span class="math notranslate nohighlight">\(V_{A B} =\frac{1}{2}\left(V_{p q r s}-V_{q p r s}-V_{p q r s}+V_{qprs}\right)\)</span></p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">geminal</span> <span class="o">=</span> <span class="n">to_geminal</span><span class="p">(</span><span class="n">two_body_spin</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">&#39;h2&#39;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">geminal</span> <span class="o">=</span> <span class="n">to_geminal</span><span class="p">(</span><span class="n">two_body_spin</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'h2'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -640,7 +640,7 @@ k_{pqrs} = \frac{1}{2(N-1)} \left( h_{pq} \delta_{rs} + h_{rs} \delta_{pq} \righ
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dict_keys([&#39;aaaa&#39;, &#39;bbbb&#39;, &#39;abab&#39;])
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>dict_keys(['aaaa', 'bbbb', 'abab'])
 </pre></div>
 </div>
 </div>
@@ -666,7 +666,7 @@ k_{pqrs} = \frac{1}{2(N-1)} \left( h_{pq} \delta_{rs} + h_{rs} \delta_{pq} \righ
 <span class="n">N_ELEC</span><span class="p">,</span> <span class="n">norb</span>  <span class="o">=</span> <span class="mi">4</span><span class="p">,</span> <span class="n">hami</span><span class="o">.</span><span class="n">n_spatial</span>
 
 <span class="c1"># Perform Full CI calculation</span>
-<span class="n">e_fci</span><span class="p">,</span> <span class="n">ci_vec</span> <span class="o">=</span> <span class="n">fci</span><span class="o">.</span><span class="n">direct_spin1</span><span class="o">.</span><span class="n">kernel</span><span class="p">(</span><span class="n">h1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s1">&#39;pqrs -&gt; prqs&#39;</span><span class="p">,</span> <span class="n">h2</span><span class="p">),</span> <span class="n">norb</span><span class="p">,</span> <span class="n">N_ELEC</span><span class="p">,</span> <span class="n">ecore</span><span class="o">=</span><span class="n">core_energy</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
+<span class="n">e_fci</span><span class="p">,</span> <span class="n">ci_vec</span> <span class="o">=</span> <span class="n">fci</span><span class="o">.</span><span class="n">direct_spin1</span><span class="o">.</span><span class="n">kernel</span><span class="p">(</span><span class="n">h1</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s1">'pqrs -&gt; prqs'</span><span class="p">,</span> <span class="n">h2</span><span class="p">),</span> <span class="n">norb</span><span class="p">,</span> <span class="n">N_ELEC</span><span class="p">,</span> <span class="n">ecore</span><span class="o">=</span><span class="n">core_energy</span><span class="p">,</span> <span class="n">tol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">)</span>
 <span class="n">rdm1s</span><span class="p">,</span> <span class="n">rdm2s</span> <span class="o">=</span> <span class="n">fci</span><span class="o">.</span><span class="n">direct_spin1</span><span class="o">.</span><span class="n">make_rdm12s</span><span class="p">(</span><span class="n">ci_vec</span><span class="p">,</span> <span class="n">norb</span><span class="p">,</span> <span class="n">N_ELEC</span><span class="p">)</span>
 
 <span class="c1"># construct 2-rdm</span>
@@ -688,18 +688,18 @@ k_{pqrs} = \frac{1}{2(N-1)} \left( h_{pq} \delta_{rs} + h_{rs} \delta_{pq} \righ
 <span class="n">E_spin</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">H</span> <span class="o">*</span> <span class="n">rdm2s_new</span><span class="p">)</span>
 
 <span class="c1"># Convert to geminal form</span>
-<span class="n">H_gem</span> <span class="o">=</span> <span class="n">to_geminal</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">&#39;h2&#39;</span><span class="p">)</span>
-<span class="n">rdm_gem</span> <span class="o">=</span> <span class="n">to_geminal</span><span class="p">(</span><span class="n">rdm2s_new</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">&#39;rdm2&#39;</span><span class="p">)</span>
+<span class="n">H_gem</span> <span class="o">=</span> <span class="n">to_geminal</span><span class="p">(</span><span class="n">H</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'h2'</span><span class="p">)</span>
+<span class="n">rdm_gem</span> <span class="o">=</span> <span class="n">to_geminal</span><span class="p">(</span><span class="n">rdm2s_new</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'rdm2'</span><span class="p">)</span>
 
 <span class="c1"># Energy from geminal formulation</span>
-<span class="n">E_gem</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s1">&#39;pq,pq&#39;</span><span class="p">,</span> <span class="n">H_gem</span><span class="p">,</span> <span class="n">rdm_gem</span><span class="p">)</span>
+<span class="n">E_gem</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">einsum</span><span class="p">(</span><span class="s1">'pq,pq'</span><span class="p">,</span> <span class="n">H_gem</span><span class="p">,</span> <span class="n">rdm_gem</span><span class="p">)</span>
 
 <span class="c1"># Print the energies from all formulations</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;E_spin-orbital :&quot;</span><span class="p">,</span> <span class="n">E_spin</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;E_geminal      :&quot;</span><span class="p">,</span> <span class="n">E_gem</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;FCI energy     :&quot;</span><span class="p">,</span> <span class="n">e_fci</span> <span class="o">-</span> <span class="n">core_energy</span><span class="p">)</span>
-<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">E_spin</span><span class="p">,</span> <span class="n">E_gem</span><span class="p">),</span> <span class="s2">&quot;Energies do not match!&quot;</span>
-<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">E_spin</span><span class="p">,</span> <span class="n">e_fci</span> <span class="o">-</span> <span class="n">core_energy</span><span class="p">),</span> <span class="s2">&quot;Energies do not match!&quot;</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"E_spin-orbital :"</span><span class="p">,</span> <span class="n">E_spin</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"E_geminal      :"</span><span class="p">,</span> <span class="n">E_gem</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"FCI energy     :"</span><span class="p">,</span> <span class="n">e_fci</span> <span class="o">-</span> <span class="n">core_energy</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">E_spin</span><span class="p">,</span> <span class="n">E_gem</span><span class="p">),</span> <span class="s2">"Energies do not match!"</span>
+<span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">E_spin</span><span class="p">,</span> <span class="n">e_fci</span> <span class="o">-</span> <span class="n">core_energy</span><span class="p">),</span> <span class="s2">"Energies do not match!"</span>
 </pre></div>
 </div>
 </div>

@@ -513,8 +513,8 @@ We will save ouput to fcidump file that will be called <code class="docutils lit
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">moha.gpt</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_ham</span>
 
-<span class="n">ham</span> <span class="o">=</span> <span class="n">generate_ham</span><span class="p">(</span><span class="s2">&quot;Generate a simple 1d Huckel model with open boundary condition and t=-1. Set energy of orbitals alpha equal to 0. System has 4 sites and 4 orbitals. Return ouput in the spatial basis. </span><span class="se">\</span>
-<span class="s2">                    Save it to the fcidump file called huckel_1d&quot;</span><span class="p">)</span>
+<span class="n">ham</span> <span class="o">=</span> <span class="n">generate_ham</span><span class="p">(</span><span class="s2">"Generate a simple 1d Huckel model with open boundary condition and t=-1. Set energy of orbitals alpha equal to 0. System has 4 sites and 4 orbitals. Return ouput in the spatial basis. </span><span class="se">\</span>
+<span class="s2">                    Save it to the fcidump file called huckel_1d"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -557,9 +557,9 @@ We will convert one-electron integral to dense matrix and print it using the <co
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="n">hub</span> <span class="o">=</span> <span class="n">generate_ham</span><span class="p">(</span><span class="s2">&quot;Generate a simple  Hubbard model with periodic boundary condition and t=-1, U=0.5.</span><span class="se">\</span>
+<span class="n">hub</span> <span class="o">=</span> <span class="n">generate_ham</span><span class="p">(</span><span class="s2">"Generate a simple  Hubbard model with periodic boundary condition and t=-1, U=0.5.</span><span class="se">\</span>
 <span class="s2">                    Put energy of orbital equal to 0. System has 2 electrons and 4 orbitals. Return ouput in the spatial basis. </span><span class="se">\</span>
-<span class="s2">                    Save it to the npz file and call it hubbard_1d.&quot;</span><span class="p">)</span>
+<span class="s2">                    Save it to the npz file and call it hubbard_1d."</span><span class="p">)</span>
 
 <span class="n">one_body</span> <span class="o">=</span> <span class="n">hub</span><span class="o">.</span><span class="n">one_body</span>
 <span class="n">one_body_dense</span> <span class="o">=</span> <span class="n">hub</span><span class="o">.</span><span class="n">to_dense</span><span class="p">(</span><span class="n">one_body</span><span class="p">)</span>
@@ -574,7 +574,7 @@ We will convert one-electron integral to dense matrix and print it using the <co
 <span class="n">indices</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">two_body_dense</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)</span>
 <span class="c1"># print non-zero elements</span>
 <span class="k">for</span> <span class="n">ind</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">indices</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Element </span><span class="si">{</span><span class="n">ind</span><span class="si">}</span><span class="s2"> has value </span><span class="si">{</span><span class="n">two_body_dense</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Element </span><span class="si">{</span><span class="n">ind</span><span class="si">}</span><span class="s2"> has value </span><span class="si">{</span><span class="n">two_body_dense</span><span class="p">[</span><span class="n">ind</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -600,12 +600,12 @@ Element (3, 3, 3, 3) has value 0.5
 <p>In this example we will see how to generate a Heisenber XXX model. We will set the number of electrons to 4, the number of orbitals to 4. The coupling terms between electrons are <span class="math notranslate nohighlight">\(J_{eq} = J_{ax} = 0.5\)</span>. This time we will not save the output to a file.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">heisenberg</span> <span class="o">=</span> <span class="n">generate_ham</span><span class="p">(</span><span class="s2">&quot;Generate a 1d Heisenberg model with periodic boundary condition. Both coupling terms are equal to 0.5.</span><span class="se">\</span>
-<span class="s2">                           System has 4 sites and 4 orbitals. Return ouput in the spinorbital basis and don&#39;t save the result.&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">heisenberg</span> <span class="o">=</span> <span class="n">generate_ham</span><span class="p">(</span><span class="s2">"Generate a 1d Heisenberg model with periodic boundary condition. Both coupling terms are equal to 0.5.</span><span class="se">\</span>
+<span class="s2">                           System has 4 sites and 4 orbitals. Return ouput in the spinorbital basis and don't save the result."</span><span class="p">)</span>
 
 <span class="c1"># checking if parameters are set correctly</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;J_ax is: </span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">heisenberg</span><span class="o">.</span><span class="n">J_ax</span><span class="si">}</span><span class="se">\n</span><span class="s2"> J_eq is:</span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">heisenberg</span><span class="o">.</span><span class="n">J_eq</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;External field = </span><span class="si">{</span><span class="n">heisenberg</span><span class="o">.</span><span class="n">mu</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"J_ax is: </span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">heisenberg</span><span class="o">.</span><span class="n">J_ax</span><span class="si">}</span><span class="se">\n</span><span class="s2"> J_eq is:</span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">heisenberg</span><span class="o">.</span><span class="n">J_eq</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"External field = </span><span class="si">{</span><span class="n">heisenberg</span><span class="o">.</span><span class="n">mu</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <span class="n">one_body</span> <span class="o">=</span> <span class="n">heisenberg</span><span class="o">.</span><span class="n">one_body</span>
 <span class="n">one_body_dense</span> <span class="o">=</span> <span class="n">heisenberg</span><span class="o">.</span><span class="n">to_dense</span><span class="p">(</span><span class="n">one_body</span><span class="p">)</span>
@@ -641,8 +641,8 @@ External field = 0.0
 We will set a 2 dimensional lattice 3x2 lattice with periodic boundary conditions. The coupling term is set to 0.5. Keep in mind, that in this case chatgpt will need to realize that in richardson model <span class="math notranslate nohighlight">\(J_{ax}\)</span> term does not exist.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rg</span> <span class="o">=</span> <span class="n">generate_ham</span><span class="p">(</span><span class="s2">&quot;Generate a 2d Richardson-Gaudin model that has 6 electrons. It should have a 3x2 size with periodic boundary condition. Coupling J is 0.5.</span><span class="se">\</span>
-<span class="s2">                   Return ouput in the spatial basis. Assume 4-fold symmetry. Don&#39;t save the result.&quot;</span><span class="p">)</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">rg</span> <span class="o">=</span> <span class="n">generate_ham</span><span class="p">(</span><span class="s2">"Generate a 2d Richardson-Gaudin model that has 6 electrons. It should have a 3x2 size with periodic boundary condition. Coupling J is 0.5.</span><span class="se">\</span>
+<span class="s2">                   Return ouput in the spatial basis. Assume 4-fold symmetry. Don't save the result."</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -656,9 +656,9 @@ System is: 2d
 <p>Impressive! You’ve successfully set up a Richardson model. Let’s print the adjacency matrix and <span class="math notranslate nohighlight">\(J_{eq}, J_{aq}\)</span> terms to see if everything is correct.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Adjacency matrix is:</span><span class="se">\n</span><span class="s2"> </span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">rg</span><span class="o">.</span><span class="n">connectivity</span><span class="si">}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;J_ax is:</span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">rg</span><span class="o">.</span><span class="n">J_ax</span><span class="si">}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;J_eq is:</span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">rg</span><span class="o">.</span><span class="n">J_eq</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span> 
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Adjacency matrix is:</span><span class="se">\n</span><span class="s2"> </span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">rg</span><span class="o">.</span><span class="n">connectivity</span><span class="si">}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"J_ax is:</span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">rg</span><span class="o">.</span><span class="n">J_ax</span><span class="si">}</span><span class="s2"> </span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"J_eq is:</span><span class="se">\n</span><span class="s2"> </span><span class="si">{</span><span class="n">rg</span><span class="o">.</span><span class="n">J_eq</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> 
 </pre></div>
 </div>
 </div>

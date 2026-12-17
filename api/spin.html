@@ -448,16 +448,13 @@ document.write(`
 <dl class="py class">
 <dt class="sig sig-object py" id="moha.HamHeisenberg">
 <em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">HamHeisenberg</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">J_eq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">J_ax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connectivity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#moha.HamHeisenberg" title="Link to this definition">#</a></dt>
-<dd><p>XXZ Heisenberg Hamiltonian.r
-r</p>
-<blockquote>
-<div><p>Models spin-1/2 particles on a lattice with the Hamiltonian:r</p>
-</div></blockquote>
-<dl class="simple">
-<dt>r</dt><dd></dd>
-<dt>r</dt><dd><p><cite>HamIsing</cite> and <cite>HamRG</cite> are special cases of this class.r</p>
-</dd>
-</dl>
+<dd><p>XXZ Heisenberg Hamiltonian.</p>
+<p>Models spin-1/2 particles on a lattice with the Hamiltonian:</p>
+<div class="math notranslate nohighlight">
+\[\hat{H}_{XXZ} = \sum_p (\mu_p^Z - J_{pp}^{\mathrm{eq}}) S_p^Z
++ \sum_{pq} J_{pq}^{\mathrm{ax}} S_p^Z S_q^Z
++ \sum_{pq} J_{pq}^{\mathrm{eq}} (S_p^+ S_q^- + S_p^- S_q^+)\]</div>
+<p><cite>HamIsing</cite> and <cite>HamRG</cite> are special cases of this class.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="moha.HamHeisenberg.__init__">
 <span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">J_eq</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">J_ax</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connectivity</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">ndarray</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#moha.HamHeisenberg.__init__" title="Link to this definition">#</a></dt>
@@ -553,7 +550,7 @@ This example initializes a <strong>3-site Heisenberg Hamiltonian</strong> with s
 <span class="n">H</span> <span class="o">=</span> <span class="n">HamHeisenberg</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="n">mu</span><span class="p">,</span> <span class="n">J_eq</span><span class="o">=</span><span class="n">J_eq</span><span class="p">,</span> <span class="n">J_ax</span><span class="o">=</span><span class="n">J_ax</span><span class="p">)</span>
 
 <span class="c1"># Print the one-body integral matrix</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;One-body Integral Matrix:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"One-body Integral Matrix:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 </pre></div>
 </div>
 </section>
@@ -604,7 +601,7 @@ This example initializes a <strong>3-site Ising Hamiltonian</strong> and prints 
 <span class="n">H</span> <span class="o">=</span> <span class="n">HamIsing</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="n">mu</span><span class="p">,</span> <span class="n">J_ax</span><span class="o">=</span><span class="n">J_ax</span><span class="p">)</span>
 
 <span class="c1"># Print the one-body integral matrix</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;One-body Integral Matrix:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"One-body Integral Matrix:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 </pre></div>
 </div>
 </section>
@@ -655,7 +652,7 @@ This example initializes a <strong>3-site Richardson-Gaudin Hamiltonian</strong>
 <span class="n">H</span> <span class="o">=</span> <span class="n">HamRG</span><span class="p">(</span><span class="n">mu</span><span class="o">=</span><span class="n">mu</span><span class="p">,</span> <span class="n">J_eq</span><span class="o">=</span><span class="n">J_eq</span><span class="p">)</span>
 
 <span class="c1"># Print the one-body integral matrix</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;One-body Integral Matrix:</span><span class="se">\n</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"One-body Integral Matrix:</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">H</span><span class="o">.</span><span class="n">generate_one_body_integral</span><span class="p">(</span><span class="n">dense</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 </pre></div>
 </div>
 <section id="picket-fence-model">
