@@ -64,7 +64,7 @@ def antisymmetrize_two_body(
 
     n = nspin // 2      # number of spatial orbitals
 
-    tensor = tensor - np.einsum('pqrs->pqsr', tensor)
+    tensor[...] = tensor - np.einsum("pqrs->pqsr", tensor)
 
     return tensor
 

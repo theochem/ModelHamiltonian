@@ -174,7 +174,8 @@ class MolHam:
         -------
         None
         """
-        data = load_fcidump(open(path))
+        with open(path) as f:
+            data = load_fcidump(f)
         self.one_body = data['one_ints']
         self.two_body = data['two_ints']
         self.zero_body = data['core_energy']
