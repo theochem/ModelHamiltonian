@@ -194,7 +194,7 @@ class HamPPP(HamiltonianAPI):
         else:
             raise TypeError("Wrong basis")
 
-        return self.one_body.todense() if dense else self.one_body
+        return self.one_body.toarray() if dense else self.one_body
 
     def generate_two_body_integral(self, basis: str, dense: bool, sym=1):
         r"""Generate two body integral in spatial or spinorbital basis.
@@ -540,7 +540,7 @@ class HamHeisenberg(HamiltonianAPI):
                                     format="csr")
 
         self.one_body = one_body_term
-        return self.one_body.todense() if dense else self.one_body
+        return self.one_body.toarray() if dense else self.one_body
 
     def generate_two_body_integral(self,
                                    sym=1,

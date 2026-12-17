@@ -6,7 +6,7 @@ from typing import TextIO
 
 import numpy as np
 
-from scipy.sparse import csr_matrix, lil_matrix, diags
+from scipy.sparse import csr_matrix, diags, issparse, lil_matrix
 
 from .utils import convert_indices
 
@@ -173,7 +173,7 @@ class HamiltonianAPI(ABC):
         """
         # return dense 2D array (default).
         if dim == 2:
-            return Ms.todense() if isinstance(Ms, csr_matrix) else Ms
+            return Ms.toarray() if issparse(Ms) else Ms
 
         # Optionally, return dense 4D array for two-particle integrals.
         elif dim == 4:
@@ -479,9 +479,12 @@ def expand_sym(sym, integral, nbody):
         pq_array, rs_array = integral.nonzero()
         # getting the size of the corresponding 4d array
         n = int(np.sqrt(integral.shape[0]))
+        sparse_input = issparse(integral)
+        if sparse_input:
+            integral = integral.tolil()
 
         for pq, rs in zip(pq_array, rs_array):
-            p, q, r, s = convert_indices(n, pq, rs)
+            p, q, r, s = convert_indices(n, int(pq), int(rs))
             if sym >= 2:
                 # 1. Transpose: <pq|rs>=<rs|pq>
                 rs, pq = convert_indices(n, r, s, p, q)
@@ -502,4 +505,6 @@ def expand_sym(sym, integral, nbody):
                 integral[ps, rq] = integral[rs, pq]
                 integral[sp, qr] = integral[qp, sr]
                 integral[qr, sp] = integral[sr, qp]
+        if sparse_input:
+            integral = integral.tocsr()
     return integral
