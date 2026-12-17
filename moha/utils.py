@@ -26,6 +26,8 @@ def convert_indices(N, *args):
             if not isinstance(elem, int) and not isinstance(elem, np.int64) \
                     and not isinstance(elem, np.int32):
                 raise TypeError("Wrong indices")
+            if elem < 0:
+                raise ValueError("index must be non-negative")
             if elem >= N:
                 raise TypeError("index is greater than size of the matrix")
         # converting indices
@@ -39,6 +41,8 @@ def convert_indices(N, *args):
         for elem in args:
             if not isinstance(elem, int) and not isinstance(elem, np.int32):
                 raise TypeError("Wrong indices")
+            if elem < 0:
+                raise ValueError("index must be non-negative")
             if elem >= N**2:
                 raise TypeError("index is greater than size of the matrix")
 
