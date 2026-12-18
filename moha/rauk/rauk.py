@@ -109,10 +109,11 @@ def assign_rauk_parameters(
         # Create atom dictionary using predefined values without overlap
         # parameters
         for atom1, atom2, _ in connectivity:
-            atom1_name, site1 = get_atom_type(atom1)
-            atom2_name, site2 = get_atom_type(atom2)
-            hx_value = hx_dictionary[atom1_name] * abs(beta_c)
-            atom_dictionary[atom1_name] = alpha_c + hx_value
+            # both atoms of the bond need an on-site parameter
+            for atom in (atom1, atom2):
+                atom_name, _ = get_atom_type(atom)
+                hx_value = hx_dictionary[atom_name] * abs(beta_c)
+                atom_dictionary[atom_name] = alpha_c + hx_value
     if bond_dictionary is None:
         # Paths to the JSON files
         hx_dictionary_path = Path(__file__).parent / "hx_dictionary.json"
