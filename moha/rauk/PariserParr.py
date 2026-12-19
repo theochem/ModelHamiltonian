@@ -232,9 +232,11 @@ def compute_overlap(
         atom_dictionary = {}  # alpha as first ionization potential
         ev_H = constants.value('electron volt-hartree relationship')
         for tpl in connectivity:
-            atom, _ = get_atom_type(tpl[0])
-            if atom not in atom_dictionary.keys():
-                atom_dictionary[atom] = -ionization[atom] * ev_H
+            # both atoms of the bond need an on-site parameter
+            for atom_label in tpl[:2]:
+                atom, _ = get_atom_type(atom_label)
+                if atom not in atom_dictionary.keys():
+                    atom_dictionary[atom] = -ionization[atom] * ev_H
     if bond_dictionary is None:
         ionization_path = Path(__file__).parent / "ionization.json"
         ionization = json.load(open(ionization_path, "rb"))
