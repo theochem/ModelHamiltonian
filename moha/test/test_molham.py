@@ -68,3 +68,43 @@ def test_to_reduced_ham():
     reduced_ham_true[1, 0, 1, 0] = 1
 
     assert_allclose(reduced_ham, reduced_ham_true)
+
+
+def test_antisymmetrize_two_body_inplace():
+    """Test antisymmetrize_two_body respects inplace=True and inplace=False."""
+    from moha.molkit.utils.spinops import antisymmetrize_two_body
+
+    rng = np.random.default_rng(0)
+    orig = rng.normal(size=(4, 4, 4, 4))
+    expected = orig - np.einsum("pqrs->pqsr", orig)
+
+    copy_in = orig.copy()
+    out_false = antisymmetrize_two_body(copy_in, inplace=False)
+    assert_allclose(copy_in, orig)
+    assert_allclose(out_false, expected)
+
+    in_arr = orig.copy()
+    out_true = antisymmetrize_two_body(in_arr, inplace=True)
+    assert out_true is in_arr
+    assert_allclose(in_arr, expected)
+
+
+def test_from_fcidump_closes_file(tmp_path):
+    """Test MolHam.from_fcidump loads integrals and closes the file."""
+    fcidump = tmp_path / "test.fcidump"
+    fcidump.write_text(
+        " &FCI NORB=2,NELEC=2,MS2=0,\n"
+        "  ORBSYM=1,1,\n"
+        "  ISYM=1,\n"
+        " &END\n"
+        "  0.5  1  1  1  1\n"
+        " -1.0  1  1  0  0\n"
+        "  0.2  0  0  0  0\n"
+    )
+    mol_ham = MolHam()
+    mol_ham.from_fcidump(str(fcidump))
+    assert_allclose(mol_ham.zero_body, 0.2)
+    assert_allclose(mol_ham.one_body[0, 0], -1.0)
+    assert_allclose(mol_ham.two_body[0, 0, 0, 0], 0.5)
+    # File should be closed so unlinking succeeds on Windows
+    fcidump.unlink()
