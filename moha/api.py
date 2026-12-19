@@ -322,7 +322,6 @@ class HamiltonianAPI(ABC):
         # The one-body integral is generated in full, so it must not be
         # expanded again (that would double the off-diagonal terms).
         # The two-body integral is expanded with its own symmetry.
-        sym = self._sym if self._sym in (1, 2, 4, 8) else 1
         one_ints = self.one_body
 
         # Write header
@@ -334,7 +333,7 @@ class HamiltonianAPI(ABC):
         print(" &END", file=f)
 
         # Reduce symmetry of integrals
-        two_ints = expand_sym(sym, self.two_body, 2)
+        two_ints = expand_sym(self._sym, self.two_body, 2)
 
         # getting nonzero elements from the 2d _sparse_ array
         p_array, q_array = two_ints.nonzero()
