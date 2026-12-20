@@ -10,6 +10,76 @@ import moha
 from pathlib import Path
 
 
+def _resolve_within_base(path_value, base_dir=None):
+    """Resolve a path and verify it stays within ``base_dir``.
+
+    Parameters
+    ----------
+    path_value: str or Path
+        Target path to validate.
+    base_dir: str or Path, optional
+        Allowed base directory. Defaults to the current working directory.
+
+    Returns
+    -------
+    Path
+        Resolved path guaranteed to be inside ``base_dir``.
+
+    Raises
+    ------
+    ValueError
+        If ``path_value`` escapes ``base_dir``.
+
+    """
+    if base_dir is None:
+        base = Path.cwd().resolve()
+    else:
+        base = Path(base_dir).resolve()
+    candidate = Path(path_value)
+    if not candidate.is_absolute():
+        candidate = base / candidate
+    resolved = candidate.resolve()
+    try:
+        resolved.relative_to(base)
+    except ValueError as err:
+        raise ValueError(
+            f"Path '{path_value}' escapes allowed base directory '{base}'."
+        ) from err
+    return resolved
+
+
+def _validate_prefix(prefix):
+    """Validate that an output file prefix is a plain filename.
+
+    Parameters
+    ----------
+    prefix: str
+        Output filename prefix.
+
+    Returns
+    -------
+    str
+        Validated prefix.
+
+    Raises
+    ------
+    ValueError
+        If ``prefix`` is empty or contains path separators or traversal.
+
+    """
+    if not isinstance(prefix, str) or not prefix.strip():
+        raise ValueError("Output 'prefix' must be a non-empty string.")
+    if prefix in {".", ".."} or "/" in prefix or "\\" in prefix:
+        raise ValueError(
+            f"Invalid output 'prefix': '{prefix}'. "
+            "Path separators and traversal segments are not allowed."
+        )
+    p = Path(prefix)
+    if p.drive or p.name != prefix:
+        raise ValueError(f"Invalid output 'prefix': '{prefix}'.")
+    return prefix
+
+
 def set_defaults(input_data):
     """Set defaults in the parameter dictionary\
     loaded from toml input file.
@@ -147,13 +217,15 @@ def build_connectivity_2d(data):
     return adjacency
 
 
-def build_connectivity_molfile(data):
+def build_connectivity_molfile(data, base_dir=None):
     """Build adjacency matrix for molfile moltype.
 
     Parameters
     ----------
     data: dict
         dict containing toml input data.
+    base_dir: str or Path, optional
+        Allowed base directory for resolving ``molfile``.
 
     Returns
     -------
@@ -171,7 +243,9 @@ def build_connectivity_molfile(data):
             "System parameter 'molfile' must be specified for"
             "moltype 'molfile'.")
     else:
-        mol_file = data["system"]["molfile"]
+        mol_file = _resolve_within_base(
+            data["system"]["molfile"], base_dir=base_dir
+        )
 
     bonded_atoms = 0
     with open(mol_file) as f:
@@ -256,7 +330,7 @@ def build_connectivity_smiles(data):
     return adjacency
 
 
-def build_moha(data):
+def build_moha(data, base_dir=None):
     """Build and return hamiltonian object\
     specific to the "1d" moltype.
 
@@ -269,6 +343,8 @@ def build_moha(data):
     ----------
     data: dict
         dict containing toml input data.
+    base_dir: str or Path, optional
+        Allowed base directory for resolving file paths.
 
     Returns
     -------
@@ -285,7 +361,7 @@ def build_moha(data):
         # fixing double counting of bonds if periodic bc and Lx <= 2 or Ly <= 2
         adjacency[np.where(adjacency == 2)] = 1
     elif data["system"]["moltype"] == "molfile":
-        adjacency = build_connectivity_molfile(data)
+        adjacency = build_connectivity_molfile(data, base_dir=base_dir)
     elif data["system"]["moltype"] == "smiles":
         adjacency = build_connectivity_smiles(data)
     else:
@@ -342,7 +418,7 @@ def build_moha(data):
                          data["system"]["moltype"] + ".")
 
 
-def dict_to_ham(data):
+def dict_to_ham(data, base_dir=None):
     """Generate hamiltonian from dictionary of model data.
 
     Parameters
@@ -350,6 +426,9 @@ def dict_to_ham(data):
     data: dict
         dictionary containing model data.
         supported keys are specified in defaults.toml
+    base_dir: str or Path, optional
+        Allowed base directory for resolving file paths. Defaults to the
+        current working directory.
 
     Returns
     -------
@@ -361,7 +440,7 @@ def dict_to_ham(data):
     set_defaults(data)
 
     # setup model hamiltonian
-    ham = build_moha(data)
+    ham = build_moha(data, base_dir=base_dir)
 
     # get symmetry of two-electron integrals
     sym = data["system"]["symmetry"]
@@ -373,10 +452,14 @@ def dict_to_ham(data):
 
     # save integrals if specified in toml_file
     if data["control"]["save_integrals"]:
-        # save integrals to outdir if specified in toml_file
-        if not exists(data["control"]["outdir"]):
-            makedirs(data["control"]["outdir"], exist_ok=True)
-        out_file = join(data["control"]["outdir"], data["control"]["prefix"])
+        # validate output directory and prefix against base_dir
+        outdir = _resolve_within_base(
+            data["control"]["outdir"], base_dir=base_dir
+        )
+        prefix = _validate_prefix(data["control"]["prefix"])
+        outdir.mkdir(parents=True, exist_ok=True)
+        out_path = _resolve_within_base(outdir / prefix, base_dir=outdir)
+        out_file = str(out_path)
 
         # save output
         if data["control"]["integral_format"] == "fcidump":
@@ -393,13 +476,15 @@ def dict_to_ham(data):
     return ham
 
 
-def from_toml(toml_file):
+def from_toml(toml_file, base_dir=None):
     """Generate hamiltonian from toml file.
 
     Parameters
     ----------
     toml_file: str
         path to toml file containing model data.
+    base_dir: str or Path, optional
+        Allowed base directory for resolving file paths.
 
     Returns
     -------
@@ -407,7 +492,7 @@ def from_toml(toml_file):
 
     """
     data = toml.load(toml_file)
-    ham = dict_to_ham(data)
+    ham = dict_to_ham(data, base_dir=base_dir)
     return ham
 
 
