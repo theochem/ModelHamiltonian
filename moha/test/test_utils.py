@@ -33,13 +33,19 @@ def test_fill_o2_antisymmetry():
 
 
 def test_fill_o2_rejects_equal_indices():
-    """Test fill_o2 raises ValueError when i == j or k == l is nonzero."""
+    """Test fill_o2 raises ValueError before mutating when i == j or k == l."""
     o2_bra = np.zeros((3, 3, 3, 3))
+    o2_bra[0, 1, 0, 2] = 2.5
     o2_bra[1, 1, 0, 2] = 1.0
+    o2_bra_orig = o2_bra.copy()
     with pytest.raises(ValueError):
         fill_o2(o2_bra)
+    assert_allclose(o2_bra, o2_bra_orig)
 
     o2_ket = np.zeros((3, 3, 3, 3))
+    o2_ket[0, 1, 0, 2] = 2.5
     o2_ket[0, 1, 2, 2] = 1.0
+    o2_ket_orig = o2_ket.copy()
     with pytest.raises(ValueError):
         fill_o2(o2_ket)
+    assert_allclose(o2_ket, o2_ket_orig)

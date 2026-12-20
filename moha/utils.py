@@ -159,13 +159,14 @@ def fill_o2(o2):
         4d array with the symmetry 1
 
     """
+    ii, jj, kk, ll = np.nonzero(o2)
+    if np.any((ii == jj) | (kk == ll)):
+        raise ValueError(
+            "Antisymmetric o2 cannot have nonzero entries for "
+            "i == j or k == l."
+        )
     # loop over nonzero elements
-    for i, j, k, l in zip(*np.nonzero(o2)):
-        if i == j or k == l:
-            raise ValueError(
-                "Antisymmetric o2 cannot have nonzero entries for "
-                "i == j or k == l."
-            )
+    for i, j, k, l in zip(ii, jj, kk, ll):
         o2[j, i, k, l] = -o2[i, j, k, l]
         o2[j, i, l, k] = o2[i, j, k, l]
         o2[i, j, l, k] = -o2[i, j, k, l]
