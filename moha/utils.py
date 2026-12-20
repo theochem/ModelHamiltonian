@@ -4,8 +4,6 @@ import numpy as np
 
 from scipy.sparse import diags
 
-import re
-
 __all__ = [
     "convert_indices",
     "get_atom_type",
