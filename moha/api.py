@@ -328,7 +328,7 @@ class HamiltonianAPI(ABC):
         nactive = one_ints.shape[0]
         print(f" &FCI NORB={nactive:d},"
               f"NELEC={nelec:d},MS2={spinpol:d},", file=f)
-        print(f"  ORBSYM= {','.join('1' for v in range(nactive))},", file=f)
+        print(f"  ORBSYM= {','.join(['1'] * nactive)},", file=f)
         print("  ISYM=1", file=f)
         print(" &END", file=f)
 

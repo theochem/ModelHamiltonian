@@ -13,11 +13,6 @@ from moha.rauk.rauk import build_one_body
 
 from moha.rauk.utils import get_atom_type
 
-import numpy as np
-from scipy.special import gamma
-from pathlib import Path
-import json
-
 
 def populate_PP_dct(
         distance,

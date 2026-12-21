@@ -109,8 +109,7 @@ def assign_rauk_parameters(
         # Create atom dictionary using predefined values without overlap
         # parameters
         for atom1, atom2, _ in connectivity:
-            atom1_name, site1 = get_atom_type(atom1)
-            atom2_name, site2 = get_atom_type(atom2)
+            atom1_name, _ = get_atom_type(atom1)
             hx_value = hx_dictionary[atom1_name] * abs(beta_c)
             atom_dictionary[atom1_name] = alpha_c + hx_value
     if bond_dictionary is None:
