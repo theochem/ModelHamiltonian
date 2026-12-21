@@ -42,7 +42,10 @@ def map_to_toml(funcs):
                    "prefix"]:
             toml_dict["control"][key] = value
             if key == "save_integrals":
-                toml_dict["control"][key] = True if value == "true" else False
+                if isinstance(value, str):
+                    toml_dict["control"][key] = value.lower() == "true"
+                else:
+                    toml_dict["control"][key] = bool(value)
 
         elif key in ["bc",
                      "norb",
@@ -57,8 +60,9 @@ def map_to_toml(funcs):
             toml_dict["model"][key] = value
 
     # specify prefix if not specified
-    toml_dict['control']['prefix'] = toml_dict['control'].get('prefix',
-                                                              toml_dict['model']['hamiltonian']  # noqa E128
+    default_prefix = toml_dict['model'].get('hamiltonian', 'ModelHamiltonian')
+    toml_dict['control']['prefix'] = toml_dict['control'].get(
+        'prefix', default_prefix
     )
     return toml_dict
 
@@ -135,13 +139,43 @@ def read_promt():
     return prompt
 
 
-def generate_ham(prompt):
+def _confirm_file_write(toml_dict):
+    """Ask the user to confirm writing integrals from an LLM config.
+
+    Parameters
+    ----------
+    toml_dict: dict
+        Parsed TOML-like configuration dictionary.
+
+    Returns
+    -------
+    bool
+        True if the user explicitly confirms writing files, False otherwise.
+
+    """
+    outdir = toml_dict["control"].get("outdir", ".")
+    prefix = toml_dict["control"].get("prefix", "ModelHamiltonian")
+    fmt = toml_dict["control"].get("integral_format", "fcidump")
+    answer = input(
+        f"LLM requested saving integrals to '{outdir}/{prefix}.{fmt}'. "
+        "Proceed? [y/N]: "
+    )
+    return answer.strip().lower() in {"y", "yes"}
+
+
+def generate_ham(prompt, confirm_save=None, base_dir=None):
     """Generate Hamiltonian from prompt.
 
     Parameters
     ----------
     prompt : str
         User input prompt
+    confirm_save : bool, optional
+        Whether to allow saving integrals to disk when requested by the LLM.
+        If None (default), prompts for interactive user confirmation.
+    base_dir : str or Path, optional
+        Allowed base directory for file operations. Defaults to the current
+        working directory.
 
     Returns
     -------
@@ -153,7 +187,8 @@ def generate_ham(prompt):
     OPENAI_API_KEY, GPT_MODEL = load_config()
     # load tools from tools.json file
     tools_path = Path(__file__).parent / "tools.json"
-    tools = json.load(open(tools_path, "rb"))
+    with open(tools_path, "rb") as tools_file:
+        tools = json.load(tools_file)
     # initialize model
     client = OpenAI(api_key=OPENAI_API_KEY)
     # initialize messages
@@ -192,7 +227,12 @@ def generate_ham(prompt):
 
     # convert chat response to Hamiltonian
     toml_dict = map_to_toml(dct)
-    ham = dict_to_ham(toml_dict)
+    if toml_dict["control"].get("save_integrals"):
+        if confirm_save is False or (
+            confirm_save is None and not _confirm_file_write(toml_dict)
+        ):
+            toml_dict["control"]["save_integrals"] = False
+    ham = dict_to_ham(toml_dict, base_dir=base_dir)
     return ham
 
 
