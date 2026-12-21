@@ -32,6 +32,10 @@ def set_defaults(input_data):
     # load defaults.toml data into default_data
     default_data = toml.load(required_default_paramfile)
 
+    # Defer the 2D orbital count until the grid dimensions are known.
+    if input_data.get("system", {}).get("moltype", "").lower() == "2d":
+        del default_data["system"]["norb"]
+
     # set defaults in input_data
     for param_type in default_data.keys():
         # set required param type keys if not specified in input_data
@@ -91,7 +95,7 @@ def build_connectivity_1d(data):
 
 
 def build_connectivity_2d(data):
-    """Build adjacency matrix for 2d square-grid moltype.
+    """Build a 2D grid and infer or validate one orbital per site.
 
     Parameters
     ----------
@@ -114,6 +118,12 @@ def build_connectivity_2d(data):
     Ly = data["system"]["Ly"]
 
     nsites = Lx * Ly
+    norb = data["system"].get("norb", nsites)
+    if norb != nsites:
+        raise ValueError(
+            f"Expected norb = Lx * Ly = {nsites} for a 2D grid, got {norb}"
+        )
+
     adjacency = np.zeros((nsites, nsites))
     for n in range(nsites):
         nx = n % Lx  # x index
@@ -143,7 +153,7 @@ def build_connectivity_2d(data):
             )
 
     adjacency += adjacency.T
-
+    data["system"]["norb"] = nsites
     return adjacency
 
 
