@@ -23,8 +23,8 @@ def convert_indices(N, *args):
     if len(args) == 4:
         # Check if indices are right
         for elem in args:
-            if not isinstance(elem, int) and not isinstance(elem, np.int64) \
-                    and not isinstance(elem, np.int32):
+            is_int = isinstance(elem, (int, np.integer))
+            if isinstance(elem, bool) or not is_int:
                 raise TypeError("Wrong indices")
             if elem >= N:
                 raise TypeError("index is greater than size of the matrix")
@@ -37,15 +37,16 @@ def convert_indices(N, *args):
     elif len(args) == 2:
         # check indices
         for elem in args:
-            if not isinstance(elem, int) and not isinstance(elem, np.int32):
+            is_int = isinstance(elem, (int, np.integer))
+            if isinstance(elem, bool) or not is_int:
                 raise TypeError("Wrong indices")
             if elem >= N**2:
                 raise TypeError("index is greater than size of the matrix")
 
         # converting indices
         p, q = args
-        i, k = p // N, q // N
-        j, l_ = p % N, q % N
+        i, k = int(p // N), int(q // N)
+        j, l_ = int(p % N), int(q % N)
         return [i, j, k, l_]
     else:
         raise TypeError("Wrong indices")
@@ -158,9 +159,15 @@ def fill_o2(o2):
         4d array with the symmetry 1
 
     """
+    ii, jj, kk, ll = np.nonzero(o2)
+    if np.any((ii == jj) | (kk == ll)):
+        raise ValueError(
+            "Antisymmetric o2 cannot have nonzero entries for "
+            "i == j or k == l."
+        )
     # loop over nonzero elements
-    for i, j, k, l in np.nonzero(o2):
-        o2[j, i, k, l] = - o2[i, j, k, l]
+    for i, j, k, l in zip(ii, jj, kk, ll):
+        o2[j, i, k, l] = -o2[i, j, k, l]
         o2[j, i, l, k] = o2[i, j, k, l]
         o2[i, j, l, k] = -o2[i, j, k, l]
     return o2
