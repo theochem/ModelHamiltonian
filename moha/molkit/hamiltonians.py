@@ -94,6 +94,14 @@ class MolHam:
                     V_{pqrs}^{\\text{spatial}}`
 
         """
+        one_body_spin, two_body_spin = self._spin_orbital_integrals()
+        self.one_body_spin = one_body_spin
+        self.two_body_spin = two_body_spin
+
+        return one_body_spin, two_body_spin
+
+    def _spin_orbital_integrals(self):
+        """Return the spin-orbital integrals without storing them."""
         one_body, two_body = self.one_body, self.two_body
         one_body = np.asarray(one_body)
         two_body = np.asarray(two_body)
@@ -120,9 +128,6 @@ class MolHam:
         # βαβα
         two_body_spin[n:, :n, n:, :n] = two_body
 
-        self.one_body_spin = one_body_spin
-        self.two_body_spin = two_body_spin
-
         return one_body_spin, two_body_spin
 
     def to_reduced(self, n_elec):
@@ -130,17 +135,14 @@ class MolHam:
 
         .. math::
 
-        k_{pqrs}=\frac{1}{2\,(N-1)}\bigl(h_{pq}\,\delta_{rs}
-        +h_{rs}\,\delta_{pq}\bigr)+\tfrac12\,V_{pqrs}.
+        k_{pqrs}=\frac{1}{2\,(N-1)}\bigl(h_{pr}\,\delta_{qs}
+        +h_{qs}\,\delta_{pr}\bigr)+\tfrac12\,V_{pqrs}.
+
+        :math:`h_{pq}` and :math:`V_{pqrs}` are the spin-orbital forms of
+        ``one_body`` and ``two_body`` (physics notation).
 
         Parameters
         ----------
-        one_body_spatial : ndarray, shape (n, n)
-            One‑electron integral matrix :math:`h_{pq}` in a spatial‑orbital
-            basis.
-        two_body_spatial : ndarray, shape (n, n, n, n)
-            Two‑electron integral tensor :math:`V_{pqrs}` (Dirac convention,
-            spatial orbitals).
         n_elec : int
             Number of electrons *N* in the system.
 
@@ -155,7 +157,7 @@ class MolHam:
         The function is stateless; it does not modify the parent
         ``MolHam`` instance.
         """
-        h_spin, V_spin = self.spinize_H()
+        h_spin, V_spin = self._spin_orbital_integrals()
 
         h_upscaled = upscale_one_body(h_spin, n_elec)
 
