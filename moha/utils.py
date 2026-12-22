@@ -59,7 +59,7 @@ def expand_sym(sym, integral, nbody):
     ----------
     sym: int
         integral symmetry, one of 1 (no symmetry), 2, 4 or 8.
-    integral: scipy.sparce.csr_matrix
+    integral: scipy.sparse.csr_matrix
         2-D sparse array, the {one,two}-body integrals
     nbody: int
         number of particle variables in the integral,

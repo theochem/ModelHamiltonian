@@ -62,7 +62,7 @@ Run the following to test ModelHamiltonian:
 
     pytest -v moha/test/test*
 
-To intall GPT version of ModelHamiltonian, run the following:
+To install GPT version of ModelHamiltonian, run the following:
 
 .. code:: shell
 
