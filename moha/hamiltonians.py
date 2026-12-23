@@ -115,7 +115,9 @@ class HamPPP(HamiltonianAPI):
             self.zero_energy = 0
             return 0
         else:
-            self.zero_energy = 0.5 * self.charges @ self.gamma @ self.charges
+            # the sum runs over p != q only, as in the one- and two-body terms
+            gamma = self.gamma - np.diag(np.diag(self.gamma))
+            self.zero_energy = 0.5 * self.charges @ gamma @ self.charges
         return self.zero_energy
 
     def generate_one_body_integral(self, basis: str, dense: bool):
