@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 def map_to_toml(funcs):
-    """Function that maps the dictionary to the toml-like dictionary.
+    """Map the dictionary to the toml-like dictionary.
 
     Parameters:
     -----------
