@@ -165,6 +165,9 @@ class MolHam:
     def from_fcidump(self, path):
         """Assign Hamiltonian parameters from an FCIDUMP file.
 
+        A successful load clears any previously computed spin integrals.
+        Call ``spinize_H()`` to compute them for the new Hamiltonian.
+
         Parameters
         ----------
         path : str
@@ -181,3 +184,8 @@ class MolHam:
         self.zero_body = data['core_energy']
         self.n_spatial = self.one_body.shape[0]
         self.n_spin = 2 * self.n_spatial
+
+        if hasattr(self, "one_body_spin"):
+            del self.one_body_spin
+        if hasattr(self, "two_body_spin"):
+            del self.two_body_spin
