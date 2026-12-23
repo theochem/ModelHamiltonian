@@ -226,6 +226,7 @@ def compute_overlap(
         The one-body matrix constructed based on the above parameters.
 
     """
+    bond_betas = {}  # beta of each bond, it depends on the distance
     if atom_dictionary is None:
         ionization_path = Path(__file__).parent / "ionization.json"
         ionization = json.load(open(ionization_path, "rb"))
@@ -241,15 +242,11 @@ def compute_overlap(
         bond_dictionary = {}
         if orbital_overlap is None:
             for atom1, atom2, dist, bond_type in connectivity:
-                atom1_name, _ = get_atom_type(atom1)
-                atom2_name, _ = get_atom_type(atom2)
-                bond_key_forward = ','.join([atom1_name, atom2_name])
-                bond_key_reverse = ','.join([atom2_name, atom1_name])
-                beta_xy = populate_PP_dct(
+                atom1_name, site1 = get_atom_type(atom1)
+                atom2_name, site2 = get_atom_type(atom2)
+                bond_betas[site1 - 1, site2 - 1] = populate_PP_dct(
                     dist, atom1_name, atom2_name, ionization,
                     bond_type=bond_type)
-                bond_dictionary[bond_key_forward] = beta_xy
-                bond_dictionary[bond_key_reverse] = beta_xy
         else:
             for tpl in connectivity:
                 atom1, atom2, dist = tpl[0], tpl[1], tpl[2]
@@ -268,6 +265,12 @@ def compute_overlap(
         connectivity,
         atom_dictionary,
         bond_dictionary)
+
+    if bond_betas:
+        one_body = one_body.tolil()
+        for (p, q), beta_xy in bond_betas.items():
+            one_body[p, q] = one_body[q, p] = beta_xy
+        one_body = one_body.tocsr()
 
     return one_body
 
