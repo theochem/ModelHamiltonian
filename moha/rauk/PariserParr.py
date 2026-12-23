@@ -235,6 +235,11 @@ def compute_overlap(
             # both atoms of the bond need an on-site parameter
             for atom_label in tpl[:2]:
                 atom, _ = get_atom_type(atom_label)
+                if atom not in ionization:
+                    raise ValueError(
+                        f"Unknown element '{atom}'. With bond distances, "
+                        "write only the element and its position, "
+                        "for example 'N2'")
                 if atom not in atom_dictionary.keys():
                     atom_dictionary[atom] = -ionization[atom] * ev_H
     if bond_dictionary is None:

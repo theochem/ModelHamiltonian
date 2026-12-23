@@ -112,6 +112,10 @@ def assign_rauk_parameters(
             # both atoms of the bond need an on-site parameter
             for atom in (atom1, atom2):
                 atom_name, _ = get_atom_type(atom)
+                if atom_name not in hx_dictionary:
+                    raise ValueError(
+                        f"Unknown atom type '{atom_name}'. "
+                        f"Expected one of: {', '.join(hx_dictionary)}")
                 hx_value = hx_dictionary[atom_name] * abs(beta_c)
                 atom_dictionary[atom_name] = alpha_c + hx_value
     if bond_dictionary is None:
