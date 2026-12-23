@@ -204,3 +204,28 @@ def test_spin_spatial_conversion():
         h2[i, i, i, i] = 0.5
     np.testing.assert_allclose(h, h1)
     np.testing.assert_allclose(v, h2)
+
+
+def test_ppp_diagonal_gamma():
+    r"""Test that the diagonal of gamma doesn't change the energy.
+
+    The energy of a determinant with one electron per site is compared to
+    the PPP Hamiltonian, which only has gamma terms with p != q.
+    """
+    norb = 3
+    connectivity = np.array([[0, 1, 0], [1, 0, 1], [0, 1, 0]])
+    charges = np.array([1., 2., 1.])
+    gamma = np.array([[0.4, 0.3, 0.2], [0.3, 0.4, 0.3], [0.2, 0.3, 0.4]])
+    ham = HamPPP(connectivity, alpha=-0.5, beta=-1., u_onsite=np.ones(norb),
+                 gamma=gamma, charges=charges)
+    e0 = ham.generate_zero_body_integral()
+    h = ham.generate_one_body_integral(basis='spinorbital basis', dense=True)
+    v = ham.generate_two_body_integral(basis='spinorbital basis', dense=True)
+
+    # alpha electrons on sites 0 and 2, beta electron on site 1
+    occ = [0, 4, 2]
+    energy = e0 + sum(h[i, i] for i in occ)
+    energy += sum(v[i, j, i, j] for i in occ for j in occ if i != j)
+
+    # the net charges are (0, -1, 0), so all the gamma terms vanish
+    assert_allclose(energy, norb * -0.5)
