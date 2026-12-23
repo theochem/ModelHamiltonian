@@ -52,6 +52,12 @@ class HamPPP(HamiltonianAPI):
             the connectivity between sites.
             For example, for a linear chain of 4 sites, the connectivity
             can be specified as [(C1, C2, 1), (C2, C3, 1), (C3, C4, 1)]
+            Atom naming with integer bond orders: element and site, plus the
+            type in parentheses for elements that have several, so "N2(2)" is
+            type N2 at site 2. The types are listed in
+            moha/rauk/hx_dictionary.json.
+            Atom naming with bond distances: element and site only, for
+            example ("C1", "N2", 1.34, "pi").
         alpha: float
             specifies the site energy if all sites are equivalent.
             Default value is the 2p-pi orbital of Carbon
@@ -293,6 +299,12 @@ class HamHub(HamPPP):
             the connectivity between sites.
             For example, for a linear chain of 4 sites, the connectivity
             can be specified as [(C1, C2, 1), (C2, C3, 1), (C3, C4, 1)]
+            Atom naming with integer bond orders: element and site, plus the
+            type in parentheses for elements that have several, so "N2(2)" is
+            type N2 at site 2. The types are listed in
+            moha/rauk/hx_dictionary.json.
+            Atom naming with bond distances: element and site only, for
+            example ("C1", "N2", 1.34, "pi").
         alpha: float
             specifies the site energy if all sites are equivalent.
             Default value is the 2p-pi orbital of Carbon
@@ -355,6 +367,12 @@ class HamHuck(HamHub):
             the connectivity between sites.
             For example, for a linear chain of 4 sites, the connectivity
             can be specified as [(C1, C2, 1), (C2, C3, 1), (C3, C4, 1)]
+            Atom naming with integer bond orders: element and site, plus the
+            type in parentheses for elements that have several, so "N2(2)" is
+            type N2 at site 2. The types are listed in
+            moha/rauk/hx_dictionary.json.
+            Atom naming with bond distances: element and site only, for
+            example ("C1", "N2", 1.34, "pi").
         alpha: float
             specifies the site energy if all sites are equivalent.
             Default value is the 2p-pi orbital of Carbon
