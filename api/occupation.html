@@ -453,7 +453,13 @@ document.write(`
 or symmetric np.ndarray of shape (n_sites, n_sites) that specifies
 the connectivity between sites.
 For example, for a linear chain of 4 sites, the connectivity
-can be specified as [(C1, C2, 1), (C2, C3, 1), (C3, C4, 1)]</p></li>
+can be specified as [(C1, C2, 1), (C2, C3, 1), (C3, C4, 1)]
+Atom naming with integer bond orders: element and site, plus the
+type in parentheses for elements that have several, so “N2(2)” is
+type N2 at site 2. The types are listed in
+moha/rauk/hx_dictionary.json.
+Atom naming with bond distances: element and site only, with
+the distance in bohr, for example (“C1”, “N2”, 2.53, “pi”).</p></li>
 <li><p><strong>alpha</strong> (<em>float</em>) – specifies the site energy if all sites are equivalent.
 Default value is the 2p-pi orbital of Carbon</p></li>
 <li><p><strong>beta</strong> (<em>float</em>) – specifies the resonance energy, hopping term,
@@ -568,7 +574,13 @@ It can be invoked by choosing gamma = 0 from PPP hamiltonian.</p>
 or symmetric np.ndarray of shape (n_sites, n_sites) that specifies
 the connectivity between sites.
 For example, for a linear chain of 4 sites, the connectivity
-can be specified as [(C1, C2, 1), (C2, C3, 1), (C3, C4, 1)]</p></li>
+can be specified as [(C1, C2, 1), (C2, C3, 1), (C3, C4, 1)]
+Atom naming with integer bond orders: element and site, plus the
+type in parentheses for elements that have several, so “N2(2)” is
+type N2 at site 2. The types are listed in
+moha/rauk/hx_dictionary.json.
+Atom naming with bond distances: element and site only, with
+the distance in bohr, for example (“C1”, “N2”, 2.53, “pi”).</p></li>
 <li><p><strong>alpha</strong> (<em>float</em>) – specifies the site energy if all sites are equivalent.
 Default value is the 2p-pi orbital of Carbon</p></li>
 <li><p><strong>beta</strong> (<em>float</em>) – specifies the resonance energy, hopping term,
@@ -620,7 +632,13 @@ The default value is appropriate for a pi-bond between Carbon atoms</p></li>
 or symmetric np.ndarray of shape (n_sites, n_sites) that specifies
 the connectivity between sites.
 For example, for a linear chain of 4 sites, the connectivity
-can be specified as [(C1, C2, 1), (C2, C3, 1), (C3, C4, 1)]</p></li>
+can be specified as [(C1, C2, 1), (C2, C3, 1), (C3, C4, 1)]
+Atom naming with integer bond orders: element and site, plus the
+type in parentheses for elements that have several, so “N2(2)” is
+type N2 at site 2. The types are listed in
+moha/rauk/hx_dictionary.json.
+Atom naming with bond distances: element and site only, with
+the distance in bohr, for example (“C1”, “N2”, 2.53, “pi”).</p></li>
 <li><p><strong>alpha</strong> (<em>float</em>) – specifies the site energy if all sites are equivalent.
 Default value is the 2p-pi orbital of Carbon</p></li>
 <li><p><strong>beta</strong> (<em>float</em>) – specifies the resonance energy, hopping term,
