@@ -56,8 +56,8 @@ class HamPPP(HamiltonianAPI):
             type in parentheses for elements that have several, so "N2(2)" is
             type N2 at site 2. The types are listed in
             moha/rauk/hx_dictionary.json.
-            Atom naming with bond distances: element and site only, for
-            example ("C1", "N2", 1.34, "pi").
+            Atom naming with bond distances: element and site only, with
+            the distance in bohr, for example ("C1", "N2", 2.53, "pi").
         alpha: float
             specifies the site energy if all sites are equivalent.
             Default value is the 2p-pi orbital of Carbon
@@ -303,8 +303,8 @@ class HamHub(HamPPP):
             type in parentheses for elements that have several, so "N2(2)" is
             type N2 at site 2. The types are listed in
             moha/rauk/hx_dictionary.json.
-            Atom naming with bond distances: element and site only, for
-            example ("C1", "N2", 1.34, "pi").
+            Atom naming with bond distances: element and site only, with
+            the distance in bohr, for example ("C1", "N2", 2.53, "pi").
         alpha: float
             specifies the site energy if all sites are equivalent.
             Default value is the 2p-pi orbital of Carbon
@@ -371,8 +371,8 @@ class HamHuck(HamHub):
             type in parentheses for elements that have several, so "N2(2)" is
             type N2 at site 2. The types are listed in
             moha/rauk/hx_dictionary.json.
-            Atom naming with bond distances: element and site only, for
-            example ("C1", "N2", 1.34, "pi").
+            Atom naming with bond distances: element and site only, with
+            the distance in bohr, for example ("C1", "N2", 2.53, "pi").
         alpha: float
             specifies the site energy if all sites are equivalent.
             Default value is the 2p-pi orbital of Carbon
