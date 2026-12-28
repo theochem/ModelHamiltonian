@@ -241,3 +241,21 @@ def test_heisenberg_connectivity_mu_shape():
         dense=True, basis='spinorbital basis'
     )
     assert h1_rg.shape == (2 * n_sites, 2 * n_sites)
+
+
+def test_one_body_spatial_matches_spinorbital():
+    r"""Test that the spatial one-body is the alpha block of the spin one."""
+    for n_sites in (2, 3, 4):
+        connectivity = np.zeros((n_sites, n_sites))
+        for i in range(n_sites - 1):
+            connectivity[i, i + 1] = connectivity[i + 1, i] = 1
+        mu = np.arange(1, n_sites + 1, dtype=float)
+        for make_ham in (lambda: HamHeisenberg(mu=mu, J_eq=0.5 * connectivity,
+                                               J_ax=2.0 * connectivity),
+                         lambda: HamIsing(mu=mu, J_ax=2.0 * connectivity)):
+            h_spatial = make_ham().generate_one_body_integral(
+                dense=True, basis="spatial basis")
+            h_spin = make_ham().generate_one_body_integral(
+                dense=True, basis="spinorbital basis")
+            assert_allclose(h_spatial, h_spin[:n_sites, :n_sites])
+            assert_allclose(h_spatial, h_spin[n_sites:, n_sites:])
