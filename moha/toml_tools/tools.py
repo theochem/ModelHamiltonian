@@ -180,27 +180,28 @@ def build_connectivity_molfile(data):
             # skip first 3 header lines
             if line_num <= 3:
                 continue
-            arr = line.split()
+            # counts and bond lines are fixed-width 3-character fields,
+            # which run together once a number reaches 100
             # get number of atoms and bonds from line 4
             if line_num == 4:
-                natoms = int(arr[0])
-                nbonds = int(arr[1])
+                natoms = int(line[0:3])
+                nbonds = int(line[3:6])
                 adjacency = np.zeros((natoms, natoms))
             # skip lines containing list of atoms
             elif line_num <= 4 + natoms:
                 continue
             # build connectivity from bonded atoms
             elif line_num <= 4 + natoms + nbonds:
-                bond_type = int(arr[2])
+                bond_type = int(line[6:9])
                 # skip non-symbolic bonds
                 if bond_type != 0:
                     continue
                 else:
-                    atom1_idx = int(arr[0])
+                    atom1_idx = int(line[0:3])
                     if atom1_idx not in bonded_atom_idx.keys():
                         bonded_atom_idx[atom1_idx] = bonded_atoms
                         bonded_atoms += 1
-                    atom2_idx = int(arr[1])
+                    atom2_idx = int(line[3:6])
                     if atom2_idx not in bonded_atom_idx.keys():
                         bonded_atom_idx[atom2_idx] = bonded_atoms
                         bonded_atoms += 1
