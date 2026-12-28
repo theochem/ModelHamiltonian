@@ -119,12 +119,12 @@ def upscale_one_body(one_body, n_elec):
 
     .. math::
 
-        \\frac{1}{2 (n-1)}(\\mathbf{h}_{pq}\\delta_{rs} +
-        \\mathbf{h}_{rs}\\delta_{pq})
+        \\frac{1}{2 (n-1)}(\\mathbf{h}_{pr}\\delta_{qs} +
+        \\mathbf{h}_{qs}\\delta_{pr})
 
     where:
-    - :math:`\\mathbf{h}_{pq}` and :math:`\\mathbf{h}_{rs}` are the one-body
-    - :math:`\\delta_{rs}` and :math:`\\delta_{pq}` are Kronecker deltas
+    - :math:`\\mathbf{h}_{pr}` and :math:`\\mathbf{h}_{qs}` are the one-body
+    - :math:`\\delta_{qs}` and :math:`\\delta_{pr}` are Kronecker deltas
     - :math:`n` is the number of electrons in the system
 
     The resulting upscaled one-body term is a 4-dimensional tensor.
