@@ -241,3 +241,25 @@ def test_heisenberg_connectivity_mu_shape():
         dense=True, basis='spinorbital basis'
     )
     assert h1_rg.shape == (2 * n_sites, 2 * n_sites)
+
+
+def test_two_body_sym1_hermitian():
+    r"""Test that sym=1 gives the same Hermitian integral as sym=2."""
+    n_sites = 4
+    rng = np.random.default_rng(1)
+    J_eq = rng.random((n_sites, n_sites))
+    J_eq = J_eq + J_eq.T
+    J_ax = rng.random((n_sites, n_sites))
+    J_ax = J_ax + J_ax.T
+    mu = rng.random(n_sites)
+    hams = [lambda: HamHeisenberg(mu=mu, J_eq=J_eq, J_ax=J_ax),
+            lambda: HamIsing(mu=mu, J_ax=J_ax),
+            lambda: HamRG(mu=mu, J_eq=J_eq)]
+    for make_ham in hams:
+        for basis in ("spinorbital basis", "spatial basis"):
+            v1 = make_ham().generate_two_body_integral(
+                sym=1, dense=False, basis=basis).toarray()
+            v2 = make_ham().generate_two_body_integral(
+                sym=2, dense=False, basis=basis).toarray()
+            assert_allclose(v1, v1.T)
+            assert_allclose(v1, v2)
