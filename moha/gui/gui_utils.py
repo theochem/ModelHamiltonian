@@ -27,7 +27,7 @@ def destroy_widgets(widgets):
 
 
 def enable_dropdown_on_click(dropdown, prompt_text):
-    r"""Enable dropdown and remove promt text on click.
+    r"""Enable dropdown and remove prompt text on click.
 
     Parameters
     ----------

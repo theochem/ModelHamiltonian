@@ -63,7 +63,7 @@
                     },
                     "mu":{
                         "type": "number",
-                        "description": "Zeemam term, also called strenght of the magnetic field."
+                        "description": "Zeeman term, also called strength of the magnetic field."
                     },
                     "J_eq":{
                         "type": "number",
@@ -83,7 +83,7 @@
                     },
                     "explanation":{
                         "type": "string",
-                        "description": "Explantion of the generated hamiltoninan. Explain the physical meaning of the provided parameters."
+                        "description": "Explanation of the generated hamiltonian. Explain the physical meaning of the provided parameters."
                     },
                     "connectivity":{
                         "type": "array",
