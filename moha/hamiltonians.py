@@ -594,6 +594,10 @@ class HamHeisenberg(HamiltonianAPI):
                     v[i, j] = J_eq[p, q]
 
                     if p != q:
+                        # the pair moving back from p to q, so that the
+                        # integral is Hermitian also for sym=1
+                        v[j, i] = J_eq[p, q]
+
                         # filling the matrix with J_ax
                         i, j = convert_indices(Nv, p, q, p, q)
                         v[i, j] = 0.25 * J_ax[p, q]
