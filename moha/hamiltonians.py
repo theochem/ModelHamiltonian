@@ -139,20 +139,31 @@ class HamPPP(HamiltonianAPI):
         scipy.sparse.csr_matrix or np.ndarray
 
         """
+        # distances are given as floats, bond orders as integers
+        has_distances = not isinstance(self.connectivity, np.ndarray) and \
+            all(isinstance(bond[2], float) for bond in self.connectivity)
+        new_alpha = self.alpha != -0.414
+        new_beta = self.beta != -0.0533
+
+        if len(np.unique(self.atom_types)) == 1:
+            use_alpha_beta = new_alpha or new_beta or not has_distances
+        else:
+            use_alpha_beta = new_alpha and new_beta
+
         # check if connectivity matrix is adjacency
         if isinstance(self.connectivity, np.ndarray):
             one_body_term = (
                 diags([self.alpha for _ in range(self.n_sites)], format="csr")
                 + self.beta * self.connectivity_matrix
             )
-        # check if alpha and beta are different from the default or
-        # all atom types are the same
-        elif (
-            self.alpha != -0.414 and self.beta != -0.0533
-        ) or len(np.unique(self.atom_types)) == 1:
+        elif use_alpha_beta:
+            bonds = self.connectivity_matrix
+            if has_distances:
+                # only keep which sites are bonded, not how far apart
+                bonds = (bonds != 0).astype(float)
             one_body_term = (
                 diags([self.alpha for _ in range(self.n_sites)])
-                + self.beta * self.connectivity_matrix
+                + self.beta * bonds
             )
         # check if elements in connectivity matrix are integer
         elif np.all([isinstance(elem[2], int) for elem in self.connectivity]):
@@ -162,8 +173,11 @@ class HamPPP(HamiltonianAPI):
                 self.bond_dictionary
             )
         # check if elements in connectivity matrix are float
-        elif np.all([isinstance(elem[2], float)
-                    for elem in self.connectivity]):
+        elif has_distances:
+            needs_type = self.bond_dictionary is None and \
+                self.orbital_overlap is None
+            if needs_type and any(len(bond) < 4 for bond in self.connectivity):
+                raise ValueError("Bond type is missing, use 'sigma' or 'pi'")
             one_body_term = compute_overlap(
                 self.connectivity,
                 self.atom_dictionary,
